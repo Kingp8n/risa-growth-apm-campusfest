@@ -5,7 +5,8 @@
 | Deliverable | Where |
 |---|---|
 | 3-slide strategy (PDF) | `deliverables/CampusFest-Attendee-Growth-Strategy.pdf` (source: `deck/index.html`) |
-| Working product (Growth Center + AI analyst) | Live link: **https://claude.ai/artifact/SSueoEFHkaZrPQ7nLVspWy** (claude.ai Artifact, Claude-powered analyst). Local: `growth-center/` (`npm start`), or open `growth-center/dist/index.html` |
+| Working product (Growth Center + AI analyst) | **Live demo (no login): https://kingp8n.github.io/risa-growth-apm-campusfest/** (GitHub Pages; edits save in your browser; offline analyst). Claude-powered version: https://claude.ai/artifact/SSueoEFHkaZrPQ7nLVspWy (claude.ai). Local: `growth-center/` (`npm start`) |
+| Source code | https://github.com/Kingp8n/risa-growth-apm-campusfest |
 | README | this file |
 
 **Author:** Kinjal Sarkar · Roll No. 22144012 · IIT (BHU) Varanasi
