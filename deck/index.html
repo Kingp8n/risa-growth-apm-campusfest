@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFest Bengaluru · Attendee Growth Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Deck built with ECC frontend-slides (one-pager architecture mode): each slide is a
+   fixed 1600×900 canvas scaled to the viewport, so screen and PDF render identically.
+   Visual language follows the reference deck: blue header bar, dense consulting grids,
+   dashed callouts, score tables, section tabs. Every number comes from
+   growth-center/analysis/model.py (plan.json) or the tested engine. */
+:root {
+  --navy: #0f2350; --blue: #1f4e9c; --bar: #3a66c4; --sky: #e8f0ff; --sky2: #d4e3ff; --line: #c9d6ef;
+  --ink: #14203a; --ink2: #4d5872; --ink3: #7c87a0; --paper: #ffffff; --wash: #f4f7fd;
+  --good: #0a7a1e; --goodbg: #e3f5e6; --warn: #8a5a00; --warnbg: #fff3d6; --bad: #a51f20; --badbg: #fde6e6;
+  --f: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif; --fc: "IBM Plex Sans Condensed", "IBM Plex Sans", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1b2337; overflow: hidden; }
+body { font-family: var(--f); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.stage { position: fixed; inset: 0; display: grid; place-items: center; }
+.slide { width: 1600px; height: 900px; background: var(--paper); position: absolute; display: none; flex-direction: column; overflow: hidden; transform-origin: center center; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.slide.active { display: flex; }
+@media (prefers-reduced-motion: no-preference) { .slide.active { animation: in .25s ease-out; } @keyframes in { from { opacity: .4; } to { opacity: 1; } } }
+
+.hdr { background: linear-gradient(90deg, var(--navy), var(--bar)); color: #fff; padding: 14px 28px 12px; display: flex; align-items: center; gap: 18px; }
+.hdr .q { font: 600 13px var(--fc); letter-spacing: .12em; text-transform: uppercase; color: #b8cdfb; }
+.hdr h1 { font: 700 27px/1.15 var(--f); margin: 2px 0 0; letter-spacing: -.3px; text-wrap: balance; }
+.hdr h1 b { color: #ffd76a; font-weight: 700; }
+.hdr .who { margin-left: auto; text-align: right; font: 500 12.5px/1.35 var(--f); color: #dbe6ff; flex: none; max-width: 360px; }
+.hdr .who b { color: #fff; font-size: 14px; }
+.body { flex: 1; padding: 12px 22px 8px; display: grid; gap: 10px; min-height: 0; }
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--bar); }
+.tabs span { color: #dbe6ff; font: 600 13px var(--fc); text-align: center; padding: 5px 0; letter-spacing: .04em; border-left: 1px solid rgba(255,255,255,.2); }
+.tabs span.on { background: #fff; color: var(--blue); }
+
+.box { border: 1.5px solid var(--line); border-radius: 8px; background: #fff; padding: 10px 12px; min-width: 0; }
+.box.dash { border: 1.5px dashed #6f93dc; background: var(--wash); }
+.box.fill { background: var(--sky); border-color: var(--sky2); }
+.box.navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+.bt { font: 700 14px var(--fc); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin: 0 0 5px; display: flex; align-items: center; gap: 8px; }
+.navy .bt { color: #9fc0ff; }
+.pill { display: inline-block; font: 700 10.5px var(--fc); letter-spacing: .06em; text-transform: uppercase; border-radius: 99px; padding: 1px 7px; }
+.F { background: #dfe9ff; color: #1b4fb5; } .A { background: var(--warnbg); color: var(--warn); }
+.S { background: var(--goodbg); color: var(--good); } .C { background: var(--warnbg); color: var(--warn); } .X { background: var(--badbg); color: var(--bad); }
+ul.t { margin: 0; padding-left: 16px; font-size: 14.6px; line-height: 1.42; }
+ul.t li { margin: 0 0 4px; }
+ul.t li::marker { color: var(--bar); }
+.mid { font: 700 21px/1.1 var(--f); letter-spacing: -.4px; font-variant-numeric: tabular-nums; }
+.lbl { font: 600 11.5px var(--fc); text-transform: uppercase; letter-spacing: .07em; color: var(--ink3); }
+.navy .lbl { color: #9fb6e6; }
+.n { font-variant-numeric: tabular-nums; }
+.src { font-size: 11.5px; color: var(--ink3); line-height: 1.3; }
+table.g { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+table.g th { background: var(--bar); color: #fff; font: 600 13px var(--fc); letter-spacing: .03em; text-align: left; padding: 5px 7px; vertical-align: bottom; }
+table.g th:first-child { border-top-left-radius: 6px; } table.g th:last-child { border-top-right-radius: 6px; }
+table.g td { padding: 5px 7px; border-bottom: 1px solid #e3e9f6; vertical-align: top; line-height: 1.3; }
+table.g tr:nth-child(even) td { background: #f7f9fe; }
+table.g td.r, table.g th.r { text-align: right; font-variant-numeric: tabular-nums; }
+table.g tfoot td { font-weight: 700; background: var(--sky) !important; border-top: 1.5px solid var(--bar); }
+.bar { height: 9px; border-radius: 3px; background: var(--bar); display: inline-block; vertical-align: middle; }
+.flow { display: flex; align-items: stretch; gap: 6px; }
+.flow > div { flex: 1; background: var(--sky); border-radius: 7px; padding: 6px 8px; text-align: center; }
+.flow > i { align-self: center; color: var(--bar); font-style: normal; font-weight: 700; }
+.flow .v { font: 700 22px var(--f); font-variant-numeric: tabular-nums; }
+.flow .k { font: 600 12px var(--fc); text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); }
+.flow .c { font-size: 12px; color: var(--blue); font-weight: 600; }
+
+.nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; color: #c9d4ee; font: 500 13px var(--f); z-index: 5; }
+.nav button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 6px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.nav button:focus-visible { outline: 2px solid #9fc0ff; }
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  html, body { background: #fff; overflow: visible; height: auto; }
+  .stage { position: static; display: block; }
+  .slide { display: flex !important; position: relative; transform: none !important; box-shadow: none; page-break-after: always; break-after: page; animation: none !important; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+
+<!-- ===================== SLIDE 1 ===================== -->
+<section class="slide active" aria-label="Slide 1: How high can you aim?">
+  <header class="hdr">
+    <div><div class="q">Challenge A · Attendee Growth · Q1 — How high can you aim?</div>
+      <h1>CampusFest Bengaluru: <b>3,145 verified attendees</b> (base, 1.5×) and a <b>4,875 stretch</b> (2.4×) on the same ₹3 L budget</h1></div>
+    <!-- EDIT YOUR NAME HERE (also used in the PDF) -->
+    <div class="who"><b id="presenter">Kinjal Sarkar</b><br>Roll No. 22144012 · IIT (BHU) Varanasi<br>RISA Labs Growth APM</div>
+  </header>
+  <div class="body" style="grid-template-columns: 380px 1fr 330px; grid-template-rows: 1fr auto;">
+    <div style="display:grid; gap:10px; grid-template-rows:auto 1fr; min-height:0">
+      <div class="box fill">
+        <div class="bt">Why Bengaluru</div>
+        <ul class="t">
+          <li><b>#1 district in India by college count:</b> 1,148 colleges in Bengaluru Urban (AISHE 2023-24), ahead of Jaipur (742) and Pune (517). Dense campuses make peer channels cheap.</li>
+          <li><b>Karnataka has the highest college density</b> in India: 66 colleges per lakh people (AISHE 2021-22).</li>
+          <li><b>Demand is proven:</b> local fests draw 2,000–2,400+ students (IIIT-B: 100+ colleges; ABBS Regalia 2026). That's our base-case range.</li>
+          <li>Metro-linked campuses and a strong startup/brand scene for sponsor-funded creator barter. <span class="pill A">A</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="bt">What 2025 taught us <span class="pill F">F · RISA dataset</span></div>
+        <ul class="t">
+          <li><b>2,050</b> verified unique visitors vs 2,200 goal (93%); <b>₹2.74 L</b> spent = <b>₹134</b> per visitor.</li>
+          <li><b>Paid Social + Creators: 55% of spend, 27% of attendees.</b> Only 50% of their registrants showed up (₹274 / ₹337 per attendee).</li>
+          <li><b>Peer channels win:</b> College Partnerships 85.6% show, ₹81; Referrals 78.6%, ₹69; Organic ₹72.</li>
+          <li><b>575 confirmed no-shows (23%)</b> are the largest single leak.</li>
+          <li>Email nurture: <b>+0.2 pts</b> show-rate lift (none). Brochure download: <b>+12.8 pts</b> (correlation).</li>
+          <li>725 people came both days; 125 walk-ins.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box" style="display:flex; flex-direction:column; gap:7px; min-height:0">
+      <div class="bt">Audience funnel model · base case <span class="src" style="text-transform:none;letter-spacing:0;font-weight:400">show rates = 2025 facts (F); reach &amp; sign-up = assumptions (A)</span></div>
+      <table class="g">
+        <thead><tr><th>Audience (bet)</th><th class="r">Reach</th><th>Reach / conversion basis</th><th class="r">Regs</th><th class="r">Show</th><th class="r">Attend</th><th class="r">₹ budget</th><th class="r">Stretch</th></tr></thead>
+        <tbody>
+          <tr><td><b>Club &amp; society members</b> (Squad Passes)</td><td class="r">4,500</td><td>50 colleges × 3 clubs × 30 members, 25% sign-up <span class="pill A">A</span></td><td class="r">1,125</td><td class="r">86.0%</td><td class="r"><b>968</b></td><td class="r">70,000</td><td class="r">1,584</td></tr>
+          <tr><td><b>Peers of 60 ambassadors</b> (Ambassadors 2.0)</td><td class="r">9,000</td><td>12 regs per ambassador <span class="pill A">A</span>; show 75% → 78%</td><td class="r">720</td><td class="r">78.0%</td><td class="r"><b>562</b></td><td class="r">50,000</td><td class="r">832</td></tr>
+          <tr><td><b>Friends of registrants</b> (Check-in referrals)</td><td class="r">8,403</td><td>k = 0.22 vs 0.143 in 2025 <span class="pill F">F</span></td><td class="r">616</td><td class="r">80.0%</td><td class="r"><b>493</b></td><td class="r">35,000</td><td class="r">881</td></tr>
+          <tr><td><b>Fest searchers</b> (Organic + listings)</td><td class="r">3,500</td><td>10% session → registration <span class="pill A">A</span></td><td class="r">350</td><td class="r">78.0%</td><td class="r"><b>273</b></td><td class="r">20,000</td><td class="r">351</td></tr>
+          <tr><td><b>Student communities</b></td><td class="r">3,125</td><td>8% conversion <span class="pill A">A</span></td><td class="r">250</td><td class="r">82.5%</td><td class="r"><b>206</b></td><td class="r">15,000</td><td class="r">248</td></tr>
+          <tr><td><b>Warm visitors</b> (paid retargeting only)</td><td class="r">8,750</td><td>₹137 per reg <span class="pill F">F</span>; show 50% + 5 pts <span class="pill A">A</span></td><td class="r">256</td><td class="r">55.0%</td><td class="r"><b>141</b></td><td class="r">35,000</td><td class="r">80</td></tr>
+          <tr><td><b>Creator followers</b> (sponsor barter)</td><td class="r">5,000</td><td>2% conversion <span class="pill A">A</span>; ₹0 cash</td><td class="r">100</td><td class="r">50.0%</td><td class="r"><b>50</b></td><td class="r">0</td><td class="r">50</td></tr>
+          <tr><td><b>Confirmed at risk</b> (No-show recovery)</td><td class="r">3,051</td><td>recover 30% of predicted confirmed no-shows <span class="pill A">A</span></td><td class="r">—</td><td class="r">—</td><td class="r"><b>107</b></td><td class="r">25,000</td><td class="r">161</td></tr>
+          <tr><td><b>Day-1 attendees' friends + walk-ins</b></td><td class="r">1,953</td><td>10% bring a new friend <span class="pill A">A</span> + 150 walk-ins (125 in 2025)</td><td class="r">—</td><td class="r">—</td><td class="r"><b>345</b></td><td class="r">15,000</td><td class="r">688</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="r">42,278</td><td>+ ₹35,000 reserve, released only to bets that clear SCALE</td><td class="r">3,417</td><td class="r">78.8%</td><td class="r">3,145</td><td class="r">2,65,000</td><td class="r">4,875</td></tr></tfoot>
+      </table>
+      <div class="flow">
+        <div><div class="k">Reach</div><div class="v">42,278</div><div class="c">people</div></div><i>→</i>
+        <div><div class="k">Registrations</div><div class="v">3,417</div><div class="c">8.1% of reach</div></div><i>→</i>
+        <div><div class="k">Confirmed</div><div class="v">3,051</div><div class="c">89.3% (2025 F)</div></div><i>→</i>
+        <div><div class="k">Registered attendees</div><div class="v">2,693</div><div class="c">78.8% of regs</div></div><i>+</i>
+        <div><div class="k">Recovered + Day-2 + walk-in</div><div class="v">452</div><div class="c">107 + 345</div></div><i>=</i>
+        <div style="background:var(--navy);color:#fff"><div class="k" style="color:#9fb6e6">Verified unique</div><div class="v">3,145</div><div class="c" style="color:#ffd76a">₹84 per attendee</div></div>
+      </div>
+    </div>
+    <div style="display:grid; gap:10px; grid-template-rows:auto auto 1fr; min-height:0">
+      <div class="box navy">
+        <div class="bt">Targets · same ₹3,00,000 cap</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center">
+          <div><div class="lbl">2025 actual</div><div class="mid">2,050</div><div class="src" style="color:#9fb6e6">₹134 / visitor</div></div>
+          <div><div class="lbl">Base</div><div class="mid" style="color:#ffd76a">3,145</div><div class="src" style="color:#9fb6e6">₹84 · 1.53×</div></div>
+          <div><div class="lbl">Stretch</div><div class="mid" style="color:#ffd76a">4,875</div><div class="src" style="color:#9fb6e6">₹62 · 2.38×</div></div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="bt">Capacity &amp; acquisition-cost check</div>
+        <ul class="t">
+          <li>Peak day = 70% of uniques (2025: 1,430 / 2,050) <span class="pill F">F</span> → base <b>2,194</b>, stretch <b>3,401</b> vs <b>4,000/day</b> venue <span class="pill A">A</span>.</li>
+          <li>Base ₹84 per attendee sits <b>inside 2025's best channels</b> (₹69–81). It needs no new efficiency, just a better mix.</li>
+        </ul>
+      </div>
+      <div class="box dash">
+        <div class="bt">Why believe the number</div>
+        <ul class="t">
+          <li>Every <b>show rate</b> is a 2025 fact. Assumptions cover only reach and sign-up rates, and each one becomes a week-3 checkpoint (Slide 3).</li>
+          <li>Squads at 50 colleges = <b>4.4%</b> of Bengaluru's 1,148 colleges.</li>
+          <li><b>Stretch needs 3 levers</b>: 60 colleges × 4 clubs, referral k ≥ 0.28, and 45% no-show recovery, paid for with the reserve once thresholds are met.</li>
+          <li><b>Downside:</b> squad sign-up only 15% → <b>2,638</b> (+29% vs 2025); with referrals also stuck at the 2025 k → 2,478 (+21%).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src" style="grid-column:1 / -1">Sources: AISHE 2023-24 &amp; 2021-22 (Ministry of Education) via Deccan Herald / Careers360; Education21 (ABBS Regalia 2026); SMEStreet (IIIT-B Synergy). 2025 facts: RISA CampusFest attendee dataset after deduplication (2 spend, 4 status and 20 check-in import copies removed). Verified = admitted + verified + external person. Model: growth-center/analysis/model.py.</div>
+  </div>
+  <nav class="tabs" aria-hidden="true"><span class="on">1 · Target &amp; funnel</span><span>2 · Bets</span><span>3 · Signals &amp; adaptation</span><span>Growth Center (live demo)</span></nav>
+</section>
+
+<!-- ===================== SLIDE 2 ===================== -->
+<section class="slide" aria-label="Slide 2: Where will you place your bets?">
+  <header class="hdr">
+    <div><div class="q">Q2 — Where will you place your bets?</div>
+      <h1>Move money from paid reach to <b>peer networks</b>, and pay only when someone <b>walks through the gate</b></h1></div>
+    <div class="who"><b>Double down:</b> Squad Passes + Check-in referrals<br>801 of 1,300 gross bet-driven attendees (62%) · net +1,095 after cutting paid</div>
+  </header>
+  <div class="body" style="grid-template-columns: 1fr 360px;">
+    <div class="box" style="min-height:0">
+      <div class="bt">Five bets ranked · score = incremental attendees × confidence ÷ effort (person-weeks) · RICE-style</div>
+      <table class="g">
+        <thead><tr><th style="width:190px">Bet</th><th>Concept · why it works (evidence)</th><th class="r" style="width:92px">+Attendees<br>base / stretch</th><th style="width:155px">Budget · team · timeline</th><th style="width:235px">Test → KPIs</th><th class="r" style="width:74px">Score</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 · Club Squad Passes</b><br><span class="pill S">double down</span></td><td>Clubs register as squads of 5+; captain perks unlock only if ≥80% of the squad checks in. Group commitment drives attendance: <b>College Partnerships had the best show rate (85.6%)</b> at ₹81 per attendee.</td><td class="r"><b>+583</b><br>+1,199</td><td>₹70k (perks, kits)<br>2 partnership leads<br>T-12w → T-2w</td><td>10-college pilot vs 10 matched colleges · regs per college, squad size, reconfirm %</td><td class="r"><b>77.7</b><br><span class="src">conf 0.8 · 6 pw</span></td></tr>
+          <tr><td><b>2 · Check-in-triggered referrals</b><br><span class="pill S">double down</span></td><td>Reward is paid only when the invited friend is verified at the gate. That makes it fraud-resistant and aligned with attendance. <b>Referrals were the cheapest channel (₹69)</b>; 2025 k-factor was 0.143.</td><td class="r"><b>+218</b><br>+606</td><td>₹35k (rewards on check-in)<br>1 PM + 1 dev-week<br>T-10w → event</td><td>A/B: sign-up vs check-in trigger · k-factor, share rate, referral show rate</td><td class="r"><b>58.1</b><br><span class="src">0.8 · 3 pw</span></td></tr>
+          <tr><td><b>3 · Day-2 friend pass + walk-in capture</b></td><td>Each Day-1 attendee gets a single-use pass for a <b>new</b> friend on Day 2; QR capture at the gate. Cheapest incremental (₹68), but the +1 behaviour is unobserved in 2025, hence low confidence.</td><td class="r"><b>+220</b><br>+563</td><td>₹15k (QR, F&amp;B coupon)<br>ops 2 pw<br>event days</td><td>Passes issued vs redeemed by 18:00 Day 1 · new uniques on Day 2</td><td class="r"><b>44.0</b><br><span class="src">0.4 · 2 pw</span></td></tr>
+          <tr><td><b>4 · No-show recovery engine</b><br><span class="pill C">build first</span></td><td>WhatsApp reminders (T-7, T-1, day-of), <b>72-hour re-confirmation</b>, unconfirmed seats released to the waitlist (88 waitlisted in 2025). Replaces email, which showed zero lift. Targets the 575-person leak.</td><td class="r"><b>+107</b><br>+161</td><td>₹25k (WhatsApp API)<br>1 dev, 2 pw<br>live by T-8w</td><td><b>10% holdout</b> · reconfirm rate, show-rate lift vs holdout, opt-outs</td><td class="r"><b>37.4</b><br><span class="src">0.7 · 2 pw</span></td></tr>
+          <tr><td><b>5 · Ambassadors 2.0</b></td><td>60–80 ambassadors paid <b>₹50 per verified attendee</b>, not per sign-up; bottom 20% rotated fortnightly. 2025 ambassadors: 75% show, ₹108, so mixed results.</td><td class="r"><b>+172</b><br>+442</td><td>₹50k (outcome pay, kits)<br>1 community lead<br>T-10w → event</td><td>Active ambassadors in week 1 · regs per ambassador per week · their show rate</td><td class="r"><b>30.1</b><br><span class="src">0.7 · 4 pw</span></td></tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:9px">
+        <div class="box fill">
+          <div class="bt">Budget allocation · ₹3,00,000</div>
+          <div style="display:grid;grid-template-columns:150px 1fr 54px;gap:3px 8px;font-size:13.8px;align-items:center" class="n">
+            <span>Squad Passes</span><span><i class="bar" style="width:100%"></i></span><span>₹70k</span>
+            <span>Ambassadors 2.0</span><span><i class="bar" style="width:71%"></i></span><span>₹50k</span>
+            <span>Check-in referrals</span><span><i class="bar" style="width:50%"></i></span><span>₹35k</span>
+            <span>Paid retargeting</span><span><i class="bar" style="width:50%;background:#9db6e8"></i></span><span>₹35k</span>
+            <span>Organic + communities</span><span><i class="bar" style="width:50%;background:#9db6e8"></i></span><span>₹35k</span>
+            <span>No-show engine</span><span><i class="bar" style="width:36%"></i></span><span>₹25k</span>
+            <span>Day-2 pass</span><span><i class="bar" style="width:21%"></i></span><span>₹15k</span>
+            <span><b>Reserve (gated)</b></span><span><i class="bar" style="width:50%;background:#f2b705"></i></span><span><b>₹35k</b></span>
+          </div>
+        </div>
+        <div class="box dash">
+          <div class="bt">Tradeoffs &amp; dependencies</div>
+          <ul class="t" style="font-size:13.8px">
+            <li><b>Rank ≠ build order:</b> bet 4's WhatsApp rails power the referral and Day-2 nudges (bets 2–3), so it ships first.</li>
+            <li><b>Overlap:</b> squads and ambassadors share campuses. One attribution owner per college, and credit goes to the registration source only.</li>
+            <li><b>Capacity:</b> the Day-2 pass is capped when the Day-2 forecast &gt; 90% of venue capacity.</li>
+            <li>The reserve goes only to bets that clear their Slide-3 SCALE threshold.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;gap:10px;grid-template-rows:auto 1fr auto;min-height:0">
+      <div class="box navy">
+        <div class="bt">2025: where money went vs attendees</div>
+        <div style="display:grid;grid-template-columns:104px 1fr;gap:4px 8px;font-size:13.8px;align-items:center" class="n">
+          <span>Paid + Creators</span><span><i class="bar" style="width:55%;background:#ff8a7a"></i> 55% of spend</span>
+          <span></span><span><i class="bar" style="width:27%;background:#ff8a7a;opacity:.6"></i> 27% of attendees</span>
+          <span>Peer channels</span><span><i class="bar" style="width:45%;background:#7fe0a0"></i> 45% of spend</span>
+          <span></span><span><i class="bar" style="width:73%;background:#7fe0a0;opacity:.7"></i> 73% of attendees</span>
+        </div>
+      </div>
+      <div class="box" style="border-color:#f2b8b8">
+        <div class="bt" style="color:var(--bad)">Deprioritised or rejected, and why</div>
+        <ul class="t" style="font-size:13.8px">
+          <li><b>Broad paid-social prospecting</b>: ₹274 per attendee, 50% show. Kept only as ₹35k retargeting of warm visitors.</li>
+          <li><b>Paid creator fees</b>: ₹337 per attendee, the worst. Creators only via sponsor-funded barter.</li>
+          <li><b>Email nurture</b>: +0.2 pts show-rate lift on 466 openers. Replaced by WhatsApp with a holdout.</li>
+          <li><b>Celebrity headliner</b>: eats the whole budget, risks capacity, and its effect can't be measured.</li>
+          <li><b>Print / OOH</b>: no attribution path to verified attendance.</li>
+        </ul>
+      </div>
+      <div class="box fill">
+        <div class="bt">Timeline · weeks before event</div>
+        <div style="display:grid;grid-template-columns:92px repeat(12,1fr);gap:3px 2px;font:600 10.5px var(--fc);color:var(--ink2);align-items:center" class="n">
+          <span></span><span>12</span><span>11</span><span>10</span><span>9</span><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+          <span>No-show engine</span><i style="grid-column:span 4;height:9px;background:#9db6e8;border-radius:3px"></i><i style="grid-column:span 8;height:9px;background:var(--bar);border-radius:3px"></i>
+          <span>Squad Passes</span><i style="grid-column:span 3;height:9px;background:#9db6e8;border-radius:3px"></i><i style="grid-column:span 8;height:9px;background:var(--bar);border-radius:3px"></i><i></i>
+          <span>Referrals</span><i></i><i></i><i style="grid-column:span 10;height:9px;background:var(--bar);border-radius:3px"></i>
+          <span>Ambassadors</span><i></i><i></i><i style="grid-column:span 10;height:9px;background:var(--bar);border-radius:3px"></i>
+          <span>Day-2 pass</span><i style="grid-column:span 11"></i><i style="height:9px;background:var(--navy);border-radius:3px"></i>
+        </div>
+        <div class="src" style="margin-top:4px">Light = pilot/build · dark = scale. Pilot gates at week 9 and week 6.</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" aria-hidden="true"><span>1 · Target &amp; funnel</span><span class="on">2 · Bets</span><span>3 · Signals &amp; adaptation</span><span>Growth Center (live demo)</span></nav>
+</section>
+
+<!-- ===================== SLIDE 3 ===================== -->
+<section class="slide" aria-label="Slide 3: How will you know what's working?">
+  <header class="hdr">
+    <div><div class="q">Q3 — How will you know what's working?</div>
+      <h1>Pre-committed <b>scale / change / stop</b> thresholds on leading signals, run from a Growth Center with an <b>AI analyst</b></h1></div>
+    <div class="who"><b>Weekly growth review</b> (Mondays)<br>daily dashboard check · pilot gates at T-9w and T-6w</div>
+  </header>
+  <div class="body" style="grid-template-columns: 1fr 400px;">
+    <div class="box" style="min-height:0">
+      <div class="bt">Per bet: what decides success, the early signal, and the action</div>
+      <table class="g">
+        <thead><tr><th style="width:132px">Bet</th><th style="width:200px">Critical variable · biggest risk</th><th style="width:180px">Leading signal (by week 3)</th><th style="width:122px"><span class="pill S">Scale</span></th><th style="width:112px"><span class="pill C">Change</span></th><th style="width:118px"><span class="pill X">Stop</span></th><th>Action when it moves</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 Squad Passes</b></td><td>Squad sign-up rate per club · leaders over-promise squad size</td><td>Regs per partner college; squad reconfirm % at T-2w</td><td>≥ 22 regs / college · ≤ ₹90 per attendee</td><td>12–22 regs · ₹90–150</td><td>&lt; 12 regs / college · ≥ ₹150</td><td>Scale: release ₹20k reserve, +10 colleges. Change: swap the captain perk. Stop: move budget to referrals.</td></tr>
+          <tr><td><b>2 Check-in referrals</b></td><td>k-factor · reward fraud (blocked by the check-in trigger)</td><td>Share rate in week 1; referral regs per sharer</td><td>k ≥ 0.20</td><td>k 0.12–0.20</td><td>k &lt; 0.12 (below 2025)</td><td>Scale: raise the reward tier. Change: new creative or a group reward. Stop: fold into ambassadors.</td></tr>
+          <tr><td><b>3 Day-2 friend pass</b></td><td>Redemption by <b>new</b> people · Day-2 capacity</td><td>Passes redeemed by 18:00 on Day 1</td><td>≥ 150 new on Day 2</td><td>75–150</td><td>&lt; 75</td><td>Scale: PA + app push on Day 1 evening. Change: add an F&amp;B coupon. Stop: put the effort into reminders.</td></tr>
+          <tr><td><b>4 No-show engine</b></td><td>Show-rate lift vs holdout · message fatigue (229 opt-out events in 2025)</td><td>72h reconfirm response rate; reminder clicks</td><td>≥ +5 pts vs holdout (≥ 85% confirmed → attend)</td><td>+2 to +5 pts</td><td>&lt; +2 pts (email was +0.2)</td><td>Scale: add a T-3 nudge. Change: retime or rewrite copy. Stop: revert to waitlist release only.</td></tr>
+          <tr><td><b>5 Ambassadors 2.0</b></td><td>Active ambassador share · double-counting with squads</td><td>% with ≥1 reg in week 1; regs per ambassador per week</td><td>≥ 3 / wk · ≤ ₹90 per attendee</td><td>1–3 / wk · ₹90–150</td><td>&lt; 1 / wk for 2 wks · ≥ ₹150</td><td>Scale: recruit +20. Change: coach and rotate the bottom 20%. Stop: move budget to squads.</td></tr>
+          <tr><td><b>Portfolio guardrail</b></td><td>Projected visitors vs target · spend run-rate</td><td>Run-rate projection, recomputed daily</td><td>≥ 100% of target</td><td>90–100%</td><td>&lt; 90% at T-4w</td><td>Below 90%: the AI analyst proposes a simulated reallocation, and the owner confirms it as a task.</td></tr>
+        </tbody>
+      </table>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px">
+        <div class="box dash">
+          <div class="bt">Evidence from replaying 2025 in the Growth Center</div>
+          <ul class="t" style="font-size:13.8px">
+            <li>At <b>T-14</b> the time machine already projected <b>1,935 visitors (88% of goal)</b> and flagged <b>Creator Partners: STOP</b>. The early warning worked.</li>
+            <li>Paid Social only looked like a <b>FIX</b> pre-event (its confirm rate was fine). Its 50% no-show appeared only at the gate, <b>so the 72h reconfirm rate becomes a leading indicator.</b></li>
+          </ul>
+        </div>
+        <div class="box dash">
+          <div class="bt">Experiment design</div>
+          <ul class="t" style="font-size:13.8px">
+            <li>Squads: 10-college pilot vs 10 matched colleges (size, distance).</li>
+            <li>Reminders: random <b>10% holdout</b>. This gives the causal lift that 2025's data could not.</li>
+            <li>Referrals: A/B test on the reward trigger (sign-up vs check-in).</li>
+            <li>Reach assumptions are re-estimated at week 3; show rates start from 2025 facts.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;gap:10px;grid-template-rows:auto 1fr;min-height:0">
+      <div class="box navy">
+        <div class="bt">How the Growth Center drives each decision</div>
+        <ul class="t" style="font-size:13.8px;color:#e6eeff">
+          <li><b>Measure:</b> funnel from anonymous events to verified people, targets vs actuals, budget run-rate. Any date can be replayed with no future leakage.</li>
+          <li><b>Diagnose:</b> stage-conversion heatmap, cost vs show-rate map, engagement signals labelled as correlation.</li>
+          <li><b>Decide:</b> rule-based SCALE / FIX / STOP with editable thresholds, a budget what-if, and the 5 bets checked against live data.</li>
+          <li><b>Execute:</b> campaigns, tasks, owners and deadlines. Every edit updates the analytics and is logged.</li>
+        </ul>
+      </div>
+      <div class="box" style="display:flex;flex-direction:column;gap:6px">
+        <div class="bt">AI Growth Analyst: grounded, not decorative</div>
+        <div style="background:var(--navy);color:#fff;border-radius:10px 10px 2px 10px;padding:6px 9px;font-size:13.8px;align-self:flex-end;max-width:92%">Which campaign has the worst cost per attendee? → why? → create a task for that</div>
+        <div style="background:var(--wash);border:1px solid var(--line);border-radius:10px 10px 10px 2px;padding:7px 9px;font-size:13.8px;line-height:1.35"><b>Creator Partners</b>: ₹337 per verified attendee vs ₹142 portfolio (237%), 50.0% show vs 68.8% → <b>STOP</b>. Proposed task: "Cut or pause Creator Partners; move budget to SCALE campaigns" → owner Nisha Rao. <i>Confirm the card to create it.</i>
+          <div class="src" style="margin-top:3px">Data used: get_campaign_metrics, get_funnel, get_decisions · as of 2025-04-20</div></div>
+        <ul class="t" style="font-size:13.8px">
+          <li><b>17 tools</b> over the same tested engine as the dashboard. Every number comes from a tool call, and all maths runs in a calculator.</li>
+          <li>Writes need <b>user confirmation</b> and are audit-logged as AI actions.</li>
+          <li>Answers <b>"the data can't answer that"</b> for gender, colleges or revenue, and names the data to collect.</li>
+          <li>Runs on Claude, with an offline fallback. Covered by 34 automated tests, including changed data, follow-ups and time travel.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" aria-hidden="true"><span>1 · Target &amp; funnel</span><span>2 · Bets</span><span class="on">3 · Signals &amp; adaptation</span><span>Growth Center (live demo)</span></nav>
+</section>
+
+</main>
+<nav class="nav" aria-label="Slide navigation"><button id="prev" aria-label="Previous slide">‹</button><span id="pos">1 / 3</span><button id="next" aria-label="Next slide">›</button></nav>
+<script>
+// Presentation controller: keyboard, wheel, touch; fit-to-viewport scaling.
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  let i = 0;
+  const fit = () => { const s = Math.min(innerWidth / 1600, (innerHeight - 40) / 900); slides.forEach((el) => { el.style.transform = `scale(${s})`; }); };
+  const show = (n) => { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((el, k) => el.classList.toggle('active', k === i)); document.getElementById('pos').textContent = `${i + 1} / ${slides.length}`; };
+  addEventListener('resize', fit); fit();
+  addEventListener('keydown', (e) => { if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1); if (e.key === 'Home') show(0); if (e.key === 'End') show(slides.length - 1); });
+  let lock = 0; addEventListener('wheel', (e) => { if (Date.now() < lock) return; lock = Date.now() + 600; show(i + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+  let x0 = null; addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true }); addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  document.getElementById('prev').onclick = () => show(i - 1); document.getElementById('next').onclick = () => show(i + 1);
+  const h = Number(location.hash.replace('#', '')); if (h) show(h - 1);
+})();
+</script>
+</body>
+</html>

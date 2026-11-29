@@ -1,0 +1,369 @@
+{
+ "facts_2025": {
+  "visitors": 2050,
+  "registered_attendees": 1925,
+  "walk_ins": 125,
+  "spend": 274000,
+  "budget": 300000,
+  "regs": 2800,
+  "confirmed": 2500,
+  "confirmed_no_shows": 575,
+  "day1": 1430,
+  "day2": 1345
+ },
+ "channels_2025": {
+  "College Partnerships": {
+   "regs": 450,
+   "att": 385,
+   "spend": 31000,
+   "show": 0.8555555555555555,
+   "cpr": 68.88888888888889,
+   "cpa": 80.51948051948052
+  },
+  "Student Referrals": {
+   "regs": 350,
+   "att": 275,
+   "spend": 19000,
+   "show": 0.7857142857142857,
+   "cpr": 54.285714285714285,
+   "cpa": 69.0909090909091
+  },
+  "Campus Ambassadors": {
+   "regs": 520,
+   "att": 390,
+   "spend": 42000,
+   "show": 0.75,
+   "cpr": 80.76923076923077,
+   "cpa": 107.6923076923077
+  },
+  "Organic Search": {
+   "regs": 250,
+   "att": 195,
+   "spend": 14000,
+   "show": 0.78,
+   "cpr": 56.0,
+   "cpa": 71.7948717948718
+  },
+  "Community Groups": {
+   "regs": 200,
+   "att": 165,
+   "spend": 16000,
+   "show": 0.825,
+   "cpr": 80.0,
+   "cpa": 96.96969696969697
+  },
+  "Paid Social": {
+   "regs": 680,
+   "att": 340,
+   "spend": 93000,
+   "show": 0.5,
+   "cpr": 136.76470588235293,
+   "cpa": 273.52941176470586
+  },
+  "Creator Partners": {
+   "regs": 350,
+   "att": 175,
+   "spend": 59000,
+   "show": 0.5,
+   "cpr": 168.57142857142858,
+   "cpa": 337.14285714285717
+  }
+ },
+ "budget": 300000,
+ "base": {
+  "name": "Base",
+  "rows": [
+   {
+    "bet": "1 Club Squad Passes",
+    "audience": "Club & society members at partner colleges",
+    "reach": 4500,
+    "reach_basis": "50 colleges x 3 clubs x 30 members",
+    "regs": 1125,
+    "show": 0.86,
+    "attendees": 968,
+    "budget": 70000,
+    "basis": "sign-up 25% (A); show 86.0% vs 85.6% College Partnerships 2025 (F)"
+   },
+   {
+    "bet": "5 Ambassadors 2.0",
+    "audience": "Peers of 50-80 campus ambassadors",
+    "reach": 9000,
+    "reach_basis": "60 ambassadors x 150 peers",
+    "regs": 720,
+    "show": 0.78,
+    "attendees": 562,
+    "budget": 50000,
+    "basis": "12 regs/ambassador (A); show 78% vs 75.0% 2025 (F)"
+   },
+   {
+    "bet": "Base: Organic + listings",
+    "audience": "Students searching fests (Google, Insider, knowafest)",
+    "reach": 3500,
+    "reach_basis": "sessions at 10% session->reg (A)",
+    "regs": 350,
+    "show": 0.78,
+    "attendees": 273,
+    "budget": 20000,
+    "basis": "show 78.0% (F); 2025 regs 250 (F)"
+   },
+   {
+    "bet": "Base: Community groups",
+    "audience": "Student interest communities",
+    "reach": 3125,
+    "reach_basis": "members at 8% conv (A)",
+    "regs": 250,
+    "show": 0.825,
+    "attendees": 206,
+    "budget": 15000,
+    "basis": "show 82.5% (F)"
+   },
+   {
+    "bet": "Base: Paid retargeting only",
+    "audience": "Site visitors & brochure downloaders",
+    "reach": 8750,
+    "reach_basis": "retargeted users (A)",
+    "regs": 256,
+    "show": 0.55,
+    "attendees": 141,
+    "budget": 35000,
+    "basis": "cost/reg ₹137 (F), show 50%+5pp warmer audience (A)"
+   },
+   {
+    "bet": "Base: Creator barter (sponsor-funded)",
+    "audience": "Creator followers",
+    "reach": 5000,
+    "reach_basis": "followers at 2% (A)",
+    "regs": 100,
+    "show": 0.5,
+    "attendees": 50,
+    "budget": 0,
+    "basis": "show 50% (F); ₹0 cash - sponsor pays (A)"
+   },
+   {
+    "bet": "2 Check-in referrals",
+    "audience": "Friends of registrants",
+    "reach": 8403,
+    "reach_basis": "3 invites per registrant (A)",
+    "regs": 616,
+    "show": 0.8,
+    "attendees": 493,
+    "budget": 35000,
+    "basis": "k=0.22 vs 0.143 in 2025 (350/2,450) (F); show 80% vs 78.6% (F)"
+   },
+   {
+    "bet": "4 No-show recovery engine",
+    "audience": "Confirmed registrants at risk of no-show",
+    "reach": 3051,
+    "reach_basis": "all confirmed registrants",
+    "regs": 0,
+    "show": null,
+    "attendees": 107,
+    "budget": 25000,
+    "basis": "recovers 30% of 358 predicted no-shows (A); 2025 lost 575 (F)"
+   },
+   {
+    "bet": "3 Day-2 friend pass + walk-ins",
+    "audience": "Friends of Day-1 attendees + footfall",
+    "reach": 1953,
+    "reach_basis": "Day-1 attendees (70% of unique, F)",
+    "regs": 0,
+    "show": null,
+    "attendees": 345,
+    "budget": 15000,
+    "basis": "10% of Day-1 bring a new friend (A) + 150 walk-ins (2025: 125, F)"
+   }
+  ],
+  "registrations": 3417,
+  "confirmed": 3051,
+  "attendees": 3145,
+  "spend": 265000,
+  "reserve": 35000,
+  "cpa": 84.26073131955485,
+  "peak_day": 2194,
+  "reach": 42278,
+  "incremental_vs_2025": {
+   "1 Club Squad Passes": 583,
+   "5 Ambassadors 2.0": 172,
+   "2 Check-in referrals": 218,
+   "4 No-show recovery engine": 107,
+   "3 Day-2 friend pass + walk-ins": 220
+  }
+ },
+ "stretch": {
+  "name": "Stretch",
+  "rows": [
+   {
+    "bet": "1 Club Squad Passes",
+    "audience": "Club & society members at partner colleges",
+    "reach": 7200,
+    "reach_basis": "60 colleges x 4 clubs x 30 members",
+    "regs": 1800,
+    "show": 0.88,
+    "attendees": 1584,
+    "budget": 85000,
+    "basis": "sign-up 25% (A); show 88.0% vs 85.6% College Partnerships 2025 (F)"
+   },
+   {
+    "bet": "5 Ambassadors 2.0",
+    "audience": "Peers of 50-80 campus ambassadors",
+    "reach": 12000,
+    "reach_basis": "80 ambassadors x 150 peers",
+    "regs": 1040,
+    "show": 0.8,
+    "attendees": 832,
+    "budget": 60000,
+    "basis": "13 regs/ambassador (A); show 80% vs 75.0% 2025 (F)"
+   },
+   {
+    "bet": "Base: Organic + listings",
+    "audience": "Students searching fests (Google, Insider, knowafest)",
+    "reach": 4500,
+    "reach_basis": "sessions at 10% session->reg (A)",
+    "regs": 450,
+    "show": 0.78,
+    "attendees": 351,
+    "budget": 20000,
+    "basis": "show 78.0% (F); 2025 regs 250 (F)"
+   },
+   {
+    "bet": "Base: Community groups",
+    "audience": "Student interest communities",
+    "reach": 3750,
+    "reach_basis": "members at 8% conv (A)",
+    "regs": 300,
+    "show": 0.825,
+    "attendees": 248,
+    "budget": 15000,
+    "basis": "show 82.5% (F)"
+   },
+   {
+    "bet": "Base: Paid retargeting only",
+    "audience": "Site visitors & brochure downloaders",
+    "reach": 5000,
+    "reach_basis": "retargeted users (A)",
+    "regs": 146,
+    "show": 0.55,
+    "attendees": 80,
+    "budget": 20000,
+    "basis": "cost/reg ₹137 (F), show 50%+5pp warmer audience (A)"
+   },
+   {
+    "bet": "Base: Creator barter (sponsor-funded)",
+    "audience": "Creator followers",
+    "reach": 5000,
+    "reach_basis": "followers at 2% (A)",
+    "regs": 100,
+    "show": 0.5,
+    "attendees": 50,
+    "budget": 0,
+    "basis": "show 50% (F); ₹0 cash - sponsor pays (A)"
+   },
+   {
+    "bet": "2 Check-in referrals",
+    "audience": "Friends of registrants",
+    "reach": 11508,
+    "reach_basis": "3 invites per registrant (A)",
+    "regs": 1074,
+    "show": 0.82,
+    "attendees": 881,
+    "budget": 50000,
+    "basis": "k=0.28 vs 0.143 in 2025 (350/2,450) (F); show 82% vs 78.6% (F)"
+   },
+   {
+    "bet": "4 No-show recovery engine",
+    "audience": "Confirmed registrants at risk of no-show",
+    "reach": 4384,
+    "reach_basis": "all confirmed registrants",
+    "regs": 0,
+    "show": null,
+    "attendees": 161,
+    "budget": 30000,
+    "basis": "recovers 45% of 358 predicted no-shows (A); 2025 lost 575 (F)"
+   },
+   {
+    "bet": "3 Day-2 friend pass + walk-ins",
+    "audience": "Friends of Day-1 attendees + footfall",
+    "reach": 2921,
+    "reach_basis": "Day-1 attendees (70% of unique, F)",
+    "regs": 0,
+    "show": null,
+    "attendees": 688,
+    "budget": 20000,
+    "basis": "15% of Day-1 bring a new friend (A) + 250 walk-ins (2025: 125, F)"
+   }
+  ],
+  "registrations": 4910,
+  "confirmed": 4384,
+  "attendees": 4875,
+  "spend": 300000,
+  "reserve": 0,
+  "cpa": 61.53846153846154,
+  "peak_day": 3401,
+  "reach": 48958,
+  "incremental_vs_2025": {
+   "1 Club Squad Passes": 1199,
+   "5 Ambassadors 2.0": 442,
+   "2 Check-in referrals": 606,
+   "4 No-show recovery engine": 161,
+   "3 Day-2 friend pass + walk-ins": 563
+  }
+ },
+ "capacity_assumption_per_day": 4000,
+ "priorities": [
+  {
+   "bet": "1 Club Squad Passes",
+   "incremental_base": 583,
+   "incremental_stretch": 1199,
+   "confidence": 0.8,
+   "effort_pw": 6,
+   "budget": 70000,
+   "score": 77.7,
+   "cost_per_incremental": 120,
+   "evidence": "College Partnerships: 85.6% show, ₹81/attendee in 2025"
+  },
+  {
+   "bet": "2 Check-in referrals",
+   "incremental_base": 218,
+   "incremental_stretch": 606,
+   "confidence": 0.8,
+   "effort_pw": 3,
+   "budget": 35000,
+   "score": 58.1,
+   "cost_per_incremental": 161,
+   "evidence": "Referrals: ₹69/attendee (best), 78.6% show in 2025"
+  },
+  {
+   "bet": "3 Day-2 friend pass + walk-ins",
+   "incremental_base": 220,
+   "incremental_stretch": 563,
+   "confidence": 0.4,
+   "effort_pw": 2,
+   "budget": 15000,
+   "score": 44.0,
+   "cost_per_incremental": 68,
+   "evidence": "Only walk-in counts (125) exist; +1 behaviour unobserved"
+  },
+  {
+   "bet": "4 No-show recovery engine",
+   "incremental_base": 107,
+   "incremental_stretch": 161,
+   "confidence": 0.7,
+   "effort_pw": 2,
+   "budget": 25000,
+   "score": 37.4,
+   "cost_per_incremental": 234,
+   "evidence": "575 confirmed no-shows; email showed 0 lift - new channel untested"
+  },
+  {
+   "bet": "5 Ambassadors 2.0",
+   "incremental_base": 172,
+   "incremental_stretch": 442,
+   "confidence": 0.7,
+   "effort_pw": 4,
+   "budget": 50000,
+   "score": 30.1,
+   "cost_per_incremental": 291,
+   "evidence": "Ambassadors: 75% show, ₹108/attendee in 2025"
+  }
+ ]
+}

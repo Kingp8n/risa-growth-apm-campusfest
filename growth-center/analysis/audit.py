@@ -1,0 +1,28 @@
+import pandas as pd, sys
+pd.set_option('display.width',220); pd.set_option('display.max_columns',30)
+X=pd.ExcelFile(sys.argv[1])
+T={s:X.parse(s) for s in X.sheet_names}
+for s,idc in [('Daily Marketing','activity_id'),('People','person_id'),('Interest and Engagement','interaction_id'),('Registrations','registration_id'),('Registration History','history_id'),('Check-ins','event_id')]:
+    d=T[s]; full=d.duplicated().sum(); idd=d[idc].duplicated().sum()
+    print(f'{s}: rows={len(d)} exact_dup={full} id_dup={idd}')
+P=T['People'].drop_duplicates('person_id')
+print(P.person_type.value_counts().to_dict()); print(P.first_touch_source.value_counts().to_dict())
+print(P.groupby('first_campaign_name',dropna=False).size().to_dict())
+I=T['Interest and Engagement'].drop_duplicates('interaction_id')
+print(I.event_type.value_counts().to_dict())
+R=T['Registrations'].drop_duplicates('registration_id')
+print('reg persons',R.person_id.nunique(),'regs',len(R)); print(R.campaign_name.value_counts(dropna=False).to_dict())
+H=T['Registration History'].drop_duplicates('history_id').sort_values('effective_at')
+L=H.groupby('registration_id').tail(1); print('latest status',L.status.value_counts().to_dict())
+C=T['Check-ins'].drop_duplicates('event_id')
+print(C.groupby(['result','verification','source']).size().to_dict())
+print('checkin campaign null',C.campaign_id.isna().sum(), 'reg null', C.registration_id.isna().sum())
+C=C.merge(P[['person_id','person_type']],on='person_id',how='left')
+print('ptype in checkins',C.person_type.value_counts(dropna=False).to_dict())
+V=C[(C.result=='admitted')&(C.verification=='verified')&(C.person_type=='external')]
+print('verified external unique visitors',V.person_id.nunique(), 'events',len(V))
+print('by day', V.groupby(V.occurred_at.dt.date).person_id.nunique().to_dict())
+D=T['Daily Marketing'].drop_duplicates('activity_id')
+print(D.groupby('campaign_name')[['impressions','clicks','reported_reach','landing_page_sessions','registration_starts','marketing_spend_inr']].sum())
+print('total spend',D.marketing_spend_inr.sum(),'neg rows',(D.marketing_spend_inr<0).sum(), 'date range',D.activity_date.min(),D.activity_date.max())
+print(T['Targets'])

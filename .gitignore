@@ -1,0 +1,8 @@
+# RISA-provided materials are not redistributed (assignment PDF + original datasets)
+Risa labs assignment/
+# Local / generated
+node_modules/
+growth-center/data/state.json
+growth-center/data/imported.json
+*.tmp
+.DS_Store

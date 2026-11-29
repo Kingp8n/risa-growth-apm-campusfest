@@ -1,0 +1,20 @@
+{
+  "name": "campusfest-growth-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RISA Growth APM - Attendee Growth command center: analytics, campaign management and AI Growth Analyst",
+  "scripts": {
+    "build:seed": "node scripts/build-seed.mjs \"../Risa labs assignment/Attendee Dataset.xlsx\"",
+    "test": "node --test tests/",
+    "build": "node scripts/bundle.mjs",
+    "start": "node server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}
